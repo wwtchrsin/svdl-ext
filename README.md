@@ -1,31 +1,17 @@
-# svdl-ext
+# Simple Video Downloader Extension
 
-Расширение для Chrome и Firefox: отправляет адрес текущей страницы на сервер svdl
-(node.js + yt-dlp + ffmpeg) и показывает ход загрузки видео. Один и тот же код
-в папке `extension` работает в обоих браузерах, сборка не нужна.
+A browser extension that provides a user interface for yt-dlp. It works in conjunction with the Simple Video Downloader backend.
 
-## Установка
 
-**Chrome, Edge и другие браузеры на Chromium:** `chrome://extensions` →
-включить «Режим разработчика» → «Загрузить распакованное расширение» → папка `extension`.
+## Installation
 
-**Firefox 140+:** `about:debugging#/runtime/this-firefox` →
-«Загрузить временное дополнение» → файл `extension/manifest.json`.
-Временное дополнение исчезает после перезапуска браузера. Для постоянной установки
-его нужно подписать на <https://addons.mozilla.org>.
+The extension can be installed in Chrome-based and Firefox-based browsers. The unpacked extension, compatible with both types of browsers, is located in the `extension` directory. Refer to your browser's documentation for instructions on how to install an unpacked extension.
 
-## Смена сервера
 
-Адреса API и файлового сервера заданы в `extension/config.js` (`API_URL` и `FILES_URL`).
-Новый API-сервер должен отдавать заголовки CORS, как это делает текущий.
+## Configuration
 
-## Файлы
+To link the extension to the server, set the following variables in `extension/config.js` to the proper values:
 
-| Файл | Назначение |
-| --- | --- |
-| `config.js` | адреса серверов, интервал опроса |
-| `api.js` | запросы к серверу |
-| `settings.js` | сохранение настроек и списка загрузок |
-| `i18n.js` | переводы интерфейса |
-| `popup.html`, `popup.css`, `popup.js` | окно расширения |
-| `_locales` | описание расширения для страницы расширений браузера |
+* `API_URL`: URL address of the server the extension will send requests to. (Default value: `http://localhost:3000`)
+
+* `FILES_URL`: URL address of the server hosting the files that have been downloaded. (Default value: `http://localhost:3000`)
