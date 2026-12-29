@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>svdl-ext</title>
+    <link rel="stylesheet" href="popup.css">
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body>
+    <!-- Main view -->
+    <main id="main-view">
+      <header>
+        <button id="open-settings" class="icon-button" type="button" data-i18n-title="settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19.14 12.94a7.07 7.07 0 0 0 0-1.88l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58a7.07 7.07 0 0 0 0 1.88l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.48.48 0 0 0-.12-.61zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/>
+          </svg>
+        </button>
+        <h1>svdl</h1>
+      </header>
+
+      <div id="qualities" role="group" data-i18n-title="quality">
+        <button type="button" data-quality="high" data-i18n="high"></button>
+        <button type="button" data-quality="medium" data-i18n="medium"></button>
+        <button type="button" data-quality="low" data-i18n="low"></button>
+      </div>
+
+      <div id="status" role="status">
+      </div>
+
+      <button id="download" type="button" data-i18n="download"></button>
+    </main>
+
+    <!-- Settings view, replaces the main one -->
+    <main id="settings-view" hidden>
+      <header>
+        <button id="close-settings" class="icon-button" type="button" data-i18n-title="back">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/>
+          </svg>
+        </button>
+        <h1 data-i18n="settings"></h1>
+      </header>
+
+      <div class="field">
+        <label for="label" data-i18n="label"></label>
+        <div class="row">
+          <input id="label" type="text" autocomplete="off" spellcheck="false">
+          <button id="random-label" class="icon-button" type="button" data-i18n-title="randomLabel">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M17.65 6.35A8 8 0 1 0 19.73 14h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4z"/>
+            </svg>
+          </button>
+        </div>
+        <small data-i18n="labelHint"></small>
+      </div>
+
+      <div class="field">
+        <label for="language" data-i18n="language"></label>
+        <select id="language"></select>
+      </div>
+    </main>
+  </body>
+</html>

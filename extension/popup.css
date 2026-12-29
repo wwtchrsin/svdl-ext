@@ -1,0 +1,168 @@
+:root {
+  --green: #1e8449;
+  --blue: #1557c0;
+  --yellow: #f5bd00;
+  --white: #fff;
+  --text: #1c2b22;
+  --radius: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  width: 320px;
+  margin: 0;
+  background: var(--green);
+  color: var(--white);
+  font: 14px/1.4 system-ui, sans-serif;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  /* Same height for both views, so that the popup does not resize between them. */
+  min-height: 284px;
+  padding: 12px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 16px;
+}
+
+button {
+  padding: 8px;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+}
+
+.icon-button {
+  display: flex;
+  flex: none;
+  padding: 4px;
+  background: transparent;
+  color: var(--white);
+}
+
+.icon-button:hover {
+  background: rgb(255 255 255 / 20%);
+}
+
+.icon-button svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+/* Quality buttons */
+
+#qualities {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+#qualities button {
+  background: var(--blue);
+  color: var(--white);
+}
+
+#qualities button[aria-pressed="true"] {
+  border-color: var(--blue);
+  background: var(--white);
+  color: var(--blue);
+}
+
+/* Download progress */
+
+#status {
+  height: 104px;
+  padding: 8px 10px;
+  overflow-y: auto;
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--text);
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#status:not(.activated) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 15px;
+}
+
+
+#status.error {
+  color: #b3261e;
+}
+
+#status a {
+  display: block;
+  color: var(--blue);
+  font-weight: 600;
+}
+
+#download {
+  padding: 10px;
+  background: var(--yellow);
+  color: var(--white);
+  font-size: 16px;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 45%);
+}
+
+/* Settings */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  gap: 4px;
+}
+
+input,
+select {
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--text);
+  font: inherit;
+}
